@@ -1,6 +1,8 @@
 # The COPYRIGHT file at the top level of this repository contains the full
 # copyright notices and license terms.
 
+from collections import Counter
+
 from trytond.exceptions import UserError
 from trytond.model import ModelSQL, ModelView, fields
 from trytond.pool import Pool, PoolMeta
@@ -58,10 +60,15 @@ class Work(metaclass=PoolMeta):
         Move = pool.get('stock.move')
         Uom = pool.get('product.uom')
         lot_cache = {}
-        to_consume = []
+        to_consume = [move for line in cycle.ingredient_lines
+            for move in line.consumption_moves
+            if move.state not in ('done', 'cancelled')]
+        # Consumption drafts belong to a previous attempt, not to the stock
+        # still available for planning new consumption.
         source_moves = [
             move for move in self.input_moves
             if move.state not in ('done', 'cancelled')
+            and not move.production_work_cycle_ingredient
         ]
         remaining_by_move = {
             move.id: (move.quantity or 0.0)
@@ -128,11 +135,15 @@ class Work(metaclass=PoolMeta):
                     'origin': cycle,
                     'production_input': self.production,
                     'production_output': None,
-                    'quantity': quantity,
+                    'quantity': move.unit.round(quantity),
                     'lot': lot,
                     'production_work_cycle_ingredient': line.id,
                 })
                 to_consume.append(new_move)
+        for move in to_consume:
+            quantity = move.unit.round(move.quantity)
+            if move.quantity != quantity:
+                Move.write([move], {'quantity': quantity})
         Move.do(to_consume)
         return None
 
@@ -145,6 +156,28 @@ class Work(metaclass=PoolMeta):
             if line.has_consumption_moves
         ]
         if consumed_lines:
+            # Re-submitting an unchanged cycle must preserve its ingredients
+            # and their consumption moves, including on a close retry.
+            existing = Counter((line.product.id, line.quantity,
+                line.lot.number if line.lot else '')
+                for line in cycle.ingredient_lines)
+            submitted = Counter()
+            for values in ingredient_lines:
+                product = values.get('product')
+                if not product and values.get('move_id'):
+                    product = pool.get('stock.move')(int(values['move_id'])).product.id
+                if not product:
+                    continue
+                try:
+                    quantity = float(values.get('quantity') or 0)
+                except (TypeError, ValueError):
+                    return 'Hay cantidades no válidas en los ingredientes.'
+                lot = values.get('lot')
+                lot_number = (lot.number if hasattr(lot, 'id')
+                    else str(lot or '').strip())
+                submitted[(int(product), quantity, lot_number)] += 1
+            if submitted == existing:
+                return None
             return (
                 'No se pueden modificar ingredientes que ya tienen consumos '
                 'generados.')
