@@ -1,0 +1,139 @@
+#
+msgid ""
+msgstr "Content-Type: text/plain; charset=utf-8\n"
+
+msgctxt "field:production.routing.step,consume_product_categories:"
+msgid "Consume Product Categories"
+msgstr "Categories de producte a consumir"
+
+msgctxt "field:production.routing.step-product.category,category:"
+msgid "Category"
+msgstr "Categoria"
+
+msgctxt "field:production.routing.step-product.category,step:"
+msgid "Routing Step"
+msgstr "Pas de la ruta"
+
+msgctxt "field:production.work,input_moves:"
+msgid "Input Moves"
+msgstr "Moviments d'entrada"
+
+msgctxt "field:production.work,routing_step:"
+msgid "Routing Step"
+msgstr "Pas de la ruta"
+
+msgctxt "field:production.work.cycle,ingredient_lines:"
+msgid "Ingredients"
+msgstr "Ingredients"
+
+msgctxt "field:production.work.cycle,input_moves:"
+msgid "Input Moves"
+msgstr "Moviments d'entrada"
+
+msgctxt "field:production.work.cycle,input_products:"
+msgid "Input Products"
+msgstr "Productes d'entrada"
+
+msgctxt "field:production.work.cycle.ingredient,consumption_moves:"
+msgid "Consumption Moves"
+msgstr "Moviments de consum"
+
+msgctxt "field:production.work.cycle.ingredient,cycle:"
+msgid "Cycle"
+msgstr "Cicle"
+
+msgctxt "field:production.work.cycle.ingredient,has_consumption_moves:"
+msgid "Has Consumption Moves"
+msgstr "Té moviments de consum"
+
+msgctxt "field:production.work.cycle.ingredient,lot:"
+msgid "Lot"
+msgstr "Lot"
+
+msgctxt "field:production.work.cycle.ingredient,product:"
+msgid "Product"
+msgstr "Producte"
+
+msgctxt "field:production.work.cycle.ingredient,quantity:"
+msgid "Quantity"
+msgstr "Quantitat"
+
+msgctxt "field:production.work.cycle.ingredient,unit:"
+msgid "Unit"
+msgstr "Unitat"
+
+msgctxt "field:production.work.cycle.ingredient,unit_digits:"
+msgid "Unit Digits"
+msgstr "Decimals de la unitat"
+
+msgctxt "field:production.work.cycle.ingredient,valid_lots:"
+msgid "Valid Lots"
+msgstr "Lots vàlids"
+
+msgctxt "field:production.work.material,move:"
+msgid "Consumption Move"
+msgstr "Moviment de consum"
+
+msgctxt "field:production.work.material,product:"
+msgid "Product"
+msgstr "Producte"
+
+msgctxt "field:production.work.material,product_uom_category:"
+msgid "Product UOM Category"
+msgstr "Categoria de la unitat de mesura del producte"
+
+msgctxt "field:production.work.material,quantity:"
+msgid "Quantity"
+msgstr "Quantitat"
+
+msgctxt "field:production.work.material,quantity_type:"
+msgid "Quantity Type"
+msgstr "Tipus de quantitat"
+
+msgctxt "field:production.work.material,unit:"
+msgid "Unit"
+msgstr "Unitat"
+
+msgctxt "field:production.work.material,work:"
+msgid "Work"
+msgstr "Treball"
+
+msgctxt "field:stock.move,production_work_cycle_ingredient:"
+msgid "Cycle Ingredient"
+msgstr "Ingredient del cicle"
+
+msgctxt "field:stock.move,work:"
+msgid "Work"
+msgstr "Treball"
+
+msgctxt "model:ir.rule.group,name:rule_group_work_cycle_ingredient_companies"
+msgid "User in companies"
+msgstr "Usuari de les empreses"
+
+msgctxt "model:production.routing.step-product.category,string:"
+msgid "Production Routing Step - Product Category"
+msgstr "Pas de ruta de producció - Categoria de producte"
+
+msgctxt "model:production.work.cycle.ingredient,string:"
+msgid "Production Work Cycle Ingredient"
+msgstr "Ingredient del cicle de treball"
+
+msgctxt "model:production.work.material,name:"
+msgid "Production Work Material"
+msgstr "Material de treball de producció"
+
+msgctxt "selection:production.work.material,quantity_type:"
+msgid "Fixed"
+msgstr "Fix"
+
+msgctxt "selection:production.work.material,quantity_type:"
+msgid "Proportional"
+msgstr "Proporcional"
+
+msgctxt "view:production.work:"
+msgid "Cycles"
+msgstr "Cicles"
+
+msgctxt "view:production.work:"
+msgid "Input Moves"
+msgstr "Moviments d'entrada"
