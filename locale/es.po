@@ -64,3 +64,75 @@ msgstr "Ciclos"
 msgctxt "view:production.work:"
 msgid "Input Moves"
 msgstr "Movimientos de entrada"
+
+msgctxt "field:production.routing.step-product.category,category:"
+msgid "Category"
+msgstr "Categoría"
+
+msgctxt "field:production.routing.step-product.category,step:"
+msgid "Routing Step"
+msgstr "Paso de la ruta"
+
+msgctxt "field:production.work.cycle,ingredient_lines:"
+msgid "Ingredients"
+msgstr "Ingredientes"
+
+msgctxt "field:production.work.cycle,input_moves:"
+msgid "Input Moves"
+msgstr "Movimientos de entrada"
+
+msgctxt "field:production.work.cycle,input_products:"
+msgid "Input Products"
+msgstr "Productos de entrada"
+
+msgctxt "field:production.work.cycle.ingredient,consumption_moves:"
+msgid "Consumption Moves"
+msgstr "Movimientos de consumo"
+
+msgctxt "field:production.work.cycle.ingredient,cycle:"
+msgid "Cycle"
+msgstr "Ciclo"
+
+msgctxt "field:production.work.cycle.ingredient,has_consumption_moves:"
+msgid "Has Consumption Moves"
+msgstr "Tiene movimientos de consumo"
+
+msgctxt "field:production.work.cycle.ingredient,lot:"
+msgid "Lot"
+msgstr "Lote"
+
+msgctxt "field:production.work.cycle.ingredient,product:"
+msgid "Product"
+msgstr "Producto"
+
+msgctxt "field:production.work.cycle.ingredient,quantity:"
+msgid "Quantity"
+msgstr "Cantidad"
+
+msgctxt "field:production.work.cycle.ingredient,unit:"
+msgid "Unit"
+msgstr "Unidad"
+
+msgctxt "field:production.work.cycle.ingredient,unit_digits:"
+msgid "Unit Digits"
+msgstr "Decimales de la unidad"
+
+msgctxt "field:production.work.cycle.ingredient,valid_lots:"
+msgid "Valid Lots"
+msgstr "Lotes válidos"
+
+msgctxt "field:stock.move,production_work_cycle_ingredient:"
+msgid "Cycle Ingredient"
+msgstr "Ingrediente del ciclo"
+
+msgctxt "model:ir.rule.group,name:rule_group_work_cycle_ingredient_companies"
+msgid "User in companies"
+msgstr "Usuario de las empresas"
+
+msgctxt "model:production.routing.step-product.category,string:"
+msgid "Production Routing Step - Product Category"
+msgstr "Paso de ruta de producción - Categoría de producto"
+
+msgctxt "model:production.work.cycle.ingredient,string:"
+msgid "Production Work Cycle Ingredient"
+msgstr "Ingrediente del ciclo de trabajo"
